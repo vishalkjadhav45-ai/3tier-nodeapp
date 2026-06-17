@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend
+  namespace: hostpath-demo
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+      - name: backend
+        image: vishalkjadhav45/backend:v1
+
+        ports:
+        - containerPort: 3000
+
+        volumeMounts:
+        - name: host-storage
+          mountPath: /data
+
+      volumes:
+      - name: host-storage
+        hostPath:
+          path: /hostdata
+          type: DirectoryOrCreate
